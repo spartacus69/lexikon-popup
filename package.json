@@ -1,0 +1,32 @@
+{
+  "name": "lexikon-popup",
+  "productName": "Lexikon Popup",
+  "version": "0.8.1",
+  "description": "Select a word anywhere, Ctrl+double-click it, get a Lexikon entry in a popup.",
+  "main": "src/main.js",
+  "author": "Alejandro",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win zip"
+  },
+  "dependencies": {
+    "koffi": "2.9.2"
+  },
+  "devDependencies": {
+    "electron": "33.4.11",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "ch.alejandro.lexikonpopup",
+    "productName": "Lexikon Popup",
+    "files": ["src/**", "renderer/**", "assets/**", "package.json"],
+    "asarUnpack": ["node_modules/koffi/**"],
+    "directories": { "output": "dist" },
+    "win": {
+      "target": ["zip"],
+      "icon": "assets/icon.ico",
+      "signAndEditExecutable": false
+    }
+  }
+}

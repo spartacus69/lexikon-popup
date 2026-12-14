@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' blob: data:" />
+  <title>Lexikon Popup</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="bar">
+    <div class="drag" title="Drag to move"></div>
+    <form id="searchForm" class="search" autocomplete="off">
+      <input id="q" type="text" placeholder="Wort eingeben…" spellcheck="false" />
+    </form>
+    <button id="pinBtn" class="icon" title="Pin (keep open when clicking elsewhere)" aria-pressed="false">
+      <svg viewBox="0 0 24 24"><path d="M14 3l7 7-3 1-4 4 1 5-2 1-4-5-5 5-1-1 5-5-5-4 1-2 5 1 4-4z"/></svg>
+    </button>
+    <button id="closeBtn" class="icon" title="Close (Esc)">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </header>
+
+  <nav class="tabs">
+    <button data-view="lookup" class="tab active">Eintrag</button>
+    <button data-view="notebook" class="tab">Notizbuch</button>
+    <button data-view="settings" class="tab">Einstellungen</button>
+  </nav>
+
+  <main>
+    <section id="view-lookup" class="view active">
+      <div id="empty" class="empty">
+        <p class="hint">Irgendwo auf dem Bildschirm: <kbd id="hotkeyLabel">Ctrl+Doppelklick</kbd> auf ein Wort.</p>
+        <p class="hint small">Satz markieren und <kbd>Ctrl</kbd> + <kbd>1</kbd> <kbd>1</kbd> drücken → Übersetzung.</p>
+        <p class="hint small">Oder oben ein Wort eintippen und Enter drücken.</p>
+      </div>
+      <article id="entry" class="entry hidden">
+        <div class="head">
+          <div class="headword">
+            <span id="gender" class="gender"></span>
+            <h1 id="lemma"></h1>
+            <button id="speakWord" class="speak" title="Vorlesen / stoppen" aria-label="Vorlesen">
+              <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="w1" d="M16 9.5a3.5 3.5 0 0 1 0 5"/><path class="w2" d="M18.5 7a7 7 0 0 1 0 10"/></svg>
+            </button>
+            <button id="saveBtn" class="star" title="Ins Notizbuch">☆</button>
+          </div>
+          <div id="meta" class="meta"></div>
+          <div id="inflected" class="inflected"></div>
+          <p class="short"><span id="short"></span>
+            <button id="speakShort" class="speak small" title="Kurzbedeutung vorlesen / stoppen" aria-label="Kurzbedeutung vorlesen">
+              <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="w1" d="M16 9.5a3.5 3.5 0 0 1 0 5"/><path class="w2" d="M18.5 7a7 7 0 0 1 0 10"/></svg>
+            </button></p>
+          <dl id="translations" class="translations"></dl>
+        </div>
+        <div id="full" class="full">
+          <div id="fullLoading" class="loading"><span class="dot"></span><span class="dot"></span><span class="dot"></span> Bedeutungen &amp; Beispiele…</div>
+          <div id="fullBody"></div>
+        </div>
+        <footer class="links">
+          <button data-link="dwds">DWDS</button>
+          <button data-link="wiktionary">Wiktionary</button>
+          <button data-link="duden">Duden</button>
+          <button data-link="leo">LEO</button>
+          <span id="modelInfo" class="model"></span>
+        </footer>
+      </article>
+      <article id="trans" class="trans hidden">
+        <div class="tr-src-head"><span class="label">Original</span>
+          <span class="tr-right"><span id="transLang" class="tr-srclang"></span>
+          <button id="speakSrc" class="speak" title="Vorlesen / stoppen" aria-label="Vorlesen">
+            <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="w1" d="M16 9.5a3.5 3.5 0 0 1 0 5"/><path class="w2" d="M18.5 7a7 7 0 0 1 0 10"/></svg>
+          </button></span></div>
+        <blockquote id="transSource" class="tr-src"></blockquote>
+        <div id="transList"></div>
+        <div id="transGlossary"></div>
+        <footer class="links"><span id="transModel" class="model"></span></footer>
+      </article>
+      <div id="quickLoading" class="loading big hidden"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+      <div id="error" class="error hidden"></div>
+    </section>
+
+    <section id="view-notebook" class="view">
+      <div class="nbhead">
+        <span id="nbCount"></span>
+        <button id="exportBtn" class="link">Als CSV exportieren</button>
+      </div>
+      <ul id="nbList" class="nblist"></ul>
+    </section>
+
+    <section id="view-settings" class="view">
+      <form id="settingsForm" class="settings">
+        <label>Gemini API key
+          <input id="sKey" type="password" placeholder="AIza…" spellcheck="false" />
+          <small>Den gleichen Schlüssel wie in Lexikon (Datei <code>.env</code>, <code>VITE_GEMINI_API_KEY</code>). Er bleibt nur auf diesem Rechner.</small>
+        </label>
+        <label class="row"><input id="sDbl" type="checkbox" /> Mit <b>Ctrl + Doppelklick</b> auf ein Wort nachschlagen</label>
+        <label class="row"><input id="sZero" type="checkbox" /> Markierten Text mit <b>Ctrl + 1 1</b> nachschlagen (Ctrl halten, zweimal 1)</label>
+        <label>Zusätzliches Tastenkürzel (optional)
+          <input id="sHotkey" type="text" spellcheck="false" placeholder="leer = keins" />
+          <small>Für markierten Text, z. B. <code>Control+Alt+L</code> oder <code>Control+Shift+Space</code>. Leer lassen, wenn nicht gebraucht.</small>
+        </label>
+        <label>Sprache des Wortes
+          <select id="sLang">
+            <option value="auto">Automatisch erkennen</option>
+            <option>German</option><option>French</option><option>English</option>
+            <option>Italian</option><option>Latin</option><option>Spanish</option><option>Swedish</option>
+          </select>
+        </label>
+        <fieldset>
+          <legend>Einzelne Wörter übersetzen in</legend>
+          <div class="checks" id="sInto">
+            <label><input type="checkbox" value="German" /> Deutsch</label>
+            <label><input type="checkbox" value="English" /> English</label>
+            <label><input type="checkbox" value="Spanish" /> Español</label>
+            <label><input type="checkbox" value="French" /> Français</label>
+            <label><input type="checkbox" value="Italian" /> Italiano</label>
+            <label><input type="checkbox" value="Swedish" /> Svenska</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Sätze übersetzen in</legend>
+          <div class="checks" id="sSentInto">
+            <label><input type="checkbox" value="German" /> Deutsch</label>
+            <label><input type="checkbox" value="English" /> English</label>
+            <label><input type="checkbox" value="Spanish" /> Español</label>
+            <label><input type="checkbox" value="French" /> Français</label>
+            <label><input type="checkbox" value="Italian" /> Italiano</label>
+            <label><input type="checkbox" value="Swedish" /> Svenska</label>
+          </div>
+        </fieldset>
+        <label class="row"><input id="sSpeak" type="checkbox" /> Automatisch vorlesen (Wort bzw. Originalsatz)</label>
+        <label class="row sub"><input id="sSpeakDef" type="checkbox" /> … danach auch die Kurzbedeutung (die Zeile über den Übersetzungen, in der Originalsprache)</label>
+        <label>Stimme
+          <select id="sVoice">
+            <option value="gemini:Kore">Natürlich – Kore (weiblich, klar)</option>
+            <option value="gemini:Aoede">Natürlich – Aoede (weiblich, leicht)</option>
+            <option value="gemini:Sulafat">Natürlich – Sulafat (weiblich, warm)</option>
+            <option value="gemini:Charon">Natürlich – Charon (männlich, ruhig)</option>
+            <option value="gemini:Iapetus">Natürlich – Iapetus (männlich, klar)</option>
+            <option value="gemini:Puck">Natürlich – Puck (männlich, lebhaft)</option>
+            <option value="windows">Windows-Stimmen (offline, schneller, künstlicher)</option>
+          </select>
+          <small>Natürliche Stimmen kommen von Gemini (gleicher API key) und brauchen 1–3 Sekunden. Einmal gehörte Wörter sind danach sofort da.</small>
+        </label>
+        <div class="row-actions"><button type="button" id="voiceTest" class="link">▶ Probehören</button></div>
+        <label>Sprechtempo
+          <input id="sRate" type="range" min="0.6" max="1.3" step="0.05" />
+        </label>
+        <small id="voiceInfo" class="voiceinfo"></small>
+        <label>Position des Popups
+          <select id="sPos">
+            <option value="inplace">Beim markierten Text (neben der Maus)</option>
+            <option value="corner">Oben rechts am Bildschirm</option>
+          </select>
+          <small>Immer auf dem Bildschirm, auf dem du gerade arbeitest.</small>
+        </label>
+        <label class="row"><input id="sBlur" type="checkbox" /> Schliessen, wenn ich woanders hinklicke</label>
+        <div class="actions">
+          <button type="submit" class="primary">Speichern</button>
+          <span id="sStatus" class="status"></span>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>
