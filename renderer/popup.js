@@ -320,9 +320,15 @@ function renderFamily(fam, lemma) {
     body.append(title);
     const text = el('div', 'fam-text');
     if (v.meaning) text.append(document.createTextNode(v.meaning));
-    if (v.present) text.append(document.createTextNode(' — Präsens: '), quote(v.present));
-    if (v.perfect) text.append(document.createTextNode(' · Perfekt: '), quote(v.perfect));
-    if (v.note) text.append(document.createTextNode(` · ${v.note}`));
+    // each example on its own line, easier to read
+    const line = (label, sentence) => {
+      const d = el('div', 'fam-ex');
+      d.append(el('span', 'fam-label', label), quote(sentence));
+      text.append(d);
+    };
+    if (v.present) line('Präsens', v.present);
+    if (v.perfect) line('Perfekt', v.perfect);
+    if (v.note) text.append(el('div', 'fam-note', v.note));
     body.append(text);
     row.append(body);
     list.append(row);
