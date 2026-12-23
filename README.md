@@ -4,7 +4,7 @@ Hold **Ctrl** and double-click a word anywhere on screen (browser, Word, PDF, em
 
 ## Install (Windows)
 
-1. Unzip `Lexikon-Popup-0.10.1-win.zip`, for example to `C:\Users\alex\Apps\Lexikon Popup`.
+1. Unzip `Lexikon-Popup-0.10.2-win.zip`, for example to `C:\Users\alex\Apps\Lexikon Popup`.
 2. Double-click **Lexikon Popup.exe**. Windows SmartScreen may warn because the app is not signed: choose *More info → Run anyway*.
 3. On first start the **Settings** tab opens. Paste your Gemini API key (the same one Lexikon uses: `VITE_GEMINI_API_KEY` in its `.env` file) and click *Speichern*.
 4. A gold **L** appears in the system tray (bottom right, maybe under the ^ arrow). Right-click it and tick **Start with Windows** to have it ready every day.

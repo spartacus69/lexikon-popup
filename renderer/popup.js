@@ -240,8 +240,17 @@ function isPassage(text) {
   return words > 3 || (words > 1 && /[.!?;:]\s*$/.test(text.trim()));
 }
 
+// Select the looked-up text in the search box, so typing replaces it.
+// Done once when a lookup starts, never when results arrive: by then you
+// may already be typing the next word.
+function selectQuery() {
+  $('q').focus();
+  $('q').select();
+}
+
 async function lookup(word) {
   stopSpeaking();
+  selectQuery();
   if (isPassage(word)) return translateText(word);
   const seq = ++current.seq;
   current = { word, quick: null, full: null, seq };
