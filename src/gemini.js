@@ -166,6 +166,29 @@ async function quickLookup(word, context, cfg) {
   return generateJSON(models.quick, cfg, quickPrompt(word, context, cfg), 1024, 15000);
 }
 
+// German verbs: the family of prefix verbs built on the same base verb
+// (absuchen, durchsuchen, aussuchen …), each separable or not, with examples.
+function familyPrompt(lemma) {
+  return `You are a German grammar expert (style: Duden, DWDS). The German verb is "${lemma}".
+Determine its base verb without prefix (e.g. "absuchen" → "suchen", "verstehen" → "stehen", "suchen" → "suchen").
+List the most common verbs formed from that base with a prefix (separable prefixes like ab-, an-, auf-, aus-, bei-, ein-, mit-, nach-, vor-, weg-, zu-, zurück-; inseparable ones like be-, emp-, ent-, er-, ge-, miss-, ver-, zer-; and the two-way prefixes durch-, über-, um-, unter-, wider-, wieder-), ordered from most to least common. Only real, current verbs; max 12. If a two-way prefix gives two verbs with different meanings (e.g. "umfahren"), list both as separate entries.
+Return ONLY JSON:
+{"base": string (the base verb),
+ "family": [{"prefix": string (e.g. "ab-"),
+             "verb": string (infinitive),
+             "separable": boolean,
+             "meaning": string (one short sentence in German),
+             "present": string (natural Präsens example sentence),
+             "perfect": string (natural Perfekt example sentence),
+             "note": string|null (only if useful: stress, no ge- in Perfekt, reflexive, case, two-way prefix)}]}
+If "${lemma}" is not a German verb or has no prefix family, return {"base": null, "family": []}.`;
+}
+
+async function verbFamily(lemma, cfg) {
+  const models = await pickModels(cfg);
+  return generateJSON(models.full, cfg, familyPrompt(lemma), 8192, 45000);
+}
+
 async function fullLookup(word, quick, context, cfg) {
   const models = await pickModels(cfg);
   return generateJSON(models.full, cfg, fullPrompt(word, quick, context, cfg), 8192, 45000);
@@ -195,4 +218,4 @@ async function testKey(apiKey) {
   return models.length;
 }
 
-module.exports = { quickLookup, fullLookup, translate, testKey, resetModels };
+module.exports = { quickLookup, fullLookup, translate, verbFamily, testKey, resetModels };

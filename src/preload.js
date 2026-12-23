@@ -7,6 +7,7 @@ contextBridge.exposeInMainWorld('lex', {
   setConfig: (patch) => ipcRenderer.invoke('config:set', patch),
   quick: (word, context) => ipcRenderer.invoke('lookup:quick', { word, context }),
   translate: (text) => ipcRenderer.invoke('lookup:translate', { text }),
+  family: (lemma) => ipcRenderer.invoke('lookup:family', { lemma }),
   full: (word, quick, context) => ipcRenderer.invoke('lookup:full', { word, quick, context }),
   notebook: () => ipcRenderer.invoke('notebook:get'),
   save: (item) => ipcRenderer.invoke('notebook:add', item),

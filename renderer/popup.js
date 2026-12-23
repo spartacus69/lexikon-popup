@@ -268,6 +268,9 @@ async function lookup(word) {
 
   $('fullLoading').classList.remove('hidden');
   $('fullBody').replaceChildren();
+  // German verbs: load the verb family in parallel with the full entry
+  $('family').classList.add('hidden');
+  if (isGermanVerb(q.entry)) loadFamily(q.entry.lemma || word, seq);
   const f = await window.lex.full(word, q.entry, '');
   if (seq !== current.seq) return;
   $('fullLoading').classList.add('hidden');
@@ -277,8 +280,53 @@ async function lookup(word) {
   }
   current.full = f.entry;
   renderFull(f.entry);
-  fitWindow();
+  fitWindow($('family').classList.contains('hidden') ? undefined : 560);
   $('modelInfo').textContent = [q.entry.model, f.entry.model].filter((v, i, a) => v && a.indexOf(v) === i).join(' · ') + (q.cached && f.cached ? ' · cache' : '');
+}
+
+// ---------- German verb family ----------
+function isGermanVerb(e) {
+  return /german|deutsch/i.test(e.language || '') && /verb/i.test(e.partOfSpeech || '') && !/adverb/i.test(e.partOfSpeech || '');
+}
+
+async function loadFamily(lemma, seq) {
+  $('family').classList.remove('hidden');
+  $('famLoading').classList.remove('hidden');
+  $('famList').replaceChildren();
+  $('famBase').textContent = '';
+  const r = await window.lex.family(lemma);
+  if (seq !== current.seq) return;
+  $('famLoading').classList.add('hidden');
+  if (!r.ok || !r.entry.family?.length) { $('family').classList.add('hidden'); fitWindow(); return; }
+  renderFamily(r.entry, lemma);
+  fitWindow(560);
+}
+
+function renderFamily(fam, lemma) {
+  $('famBase').textContent = fam.base ? `von „${fam.base}“` : '';
+  const list = $('famList');
+  list.replaceChildren();
+  const quote = (t) => { const q = document.createElement('q'); q.textContent = String(t).replace(/^[„“"]+|[“”"]+$/g, ''); return q; };
+  for (const v of fam.family) {
+    const row = el('div', 'fam-row');
+    if (v.verb && v.verb.toLowerCase() === String(lemma).toLowerCase()) row.classList.add('current');
+    row.append(el('div', 'fam-prefix', v.prefix || ''));
+    const body = el('div');
+    const title = el('div', 'fam-title');
+    const verb = el('button', 'fam-verb', v.verb);
+    verb.title = `${v.verb} nachschlagen`;
+    verb.onclick = () => { $('q').value = v.verb; lookup(v.verb); };
+    title.append(verb, el('span', v.separable ? 'fam-sep' : 'fam-insep', v.separable ? ' · trennbar' : ' · untrennbar'));
+    body.append(title);
+    const text = el('div', 'fam-text');
+    if (v.meaning) text.append(document.createTextNode(v.meaning));
+    if (v.present) text.append(document.createTextNode(' — Präsens: '), quote(v.present));
+    if (v.perfect) text.append(document.createTextNode(' · Perfekt: '), quote(v.perfect));
+    if (v.note) text.append(document.createTextNode(` · ${v.note}`));
+    body.append(text);
+    row.append(body);
+    list.append(row);
+  }
 }
 
 function showError(msg) {
@@ -303,6 +351,7 @@ function showError(msg) {
 // ---------- translation of sentences / passages ----------
 async function translateText(text) {
   stopSpeaking();
+  $('family').classList.add('hidden');
   const seq = ++current.seq;
   current = { word: text, quick: null, full: null, seq, passage: true };
   $('empty').classList.add('hidden');
