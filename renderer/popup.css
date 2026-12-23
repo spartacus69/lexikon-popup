@@ -235,3 +235,17 @@ legend { font-size: 12.5px; color: var(--ink-2); margin-bottom: 4px; }
 .fam-prep { color: var(--accent); font-weight: 700; font-style: normal; }
 .fam-rection { display: inline-block; margin-left: 8px; padding: 0 7px; border: 1px solid var(--rule); border-radius: 999px; font: 12px/1.6 var(--sans); color: var(--ink-2); white-space: nowrap; }
 .fam-rection b { color: var(--accent); font-weight: 700; }
+
+/* examples: larger, upright, full contrast */
+.fam-title { font-size: 18px; }
+.fam-sep, .fam-insep { font-size: 14.5px; }
+.fam-text { font-size: 15px; }
+.fam-text q { font: 16px/1.5 var(--sans); color: var(--ink); }
+.fam-ex { grid-template-columns: 62px 1fr; margin-top: 6px; }
+.fam-label { font-size: 13px; }
+.fam-note { font-size: 14px; color: var(--ink-2); margin-top: 6px; }
+.fam-rection { font-size: 13.5px; }
+.fam-row, .fam-row.current { padding-top: 12px; padding-bottom: 13px; }
+.sense .def { font-size: 16.5px; }
+.sense .tr { font-size: 14.5px; }
+.sense .ex { font: 15.5px/1.5 var(--sans); color: var(--ink); margin-top: 5px; }

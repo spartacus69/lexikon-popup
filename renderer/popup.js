@@ -280,7 +280,7 @@ async function lookup(word) {
   }
   current.full = f.entry;
   renderFull(f.entry);
-  fitWindow($('family').classList.contains('hidden') ? undefined : 560);
+  fitWindow($('family').classList.contains('hidden') ? undefined : 640);
   $('modelInfo').textContent = [q.entry.model, f.entry.model].filter((v, i, a) => v && a.indexOf(v) === i).join(' · ') + (q.cached && f.cached ? ' · cache' : '');
 }
 
@@ -299,7 +299,7 @@ async function loadFamily(lemma, seq) {
   $('famLoading').classList.add('hidden');
   if (!r.ok || !r.entry.family?.length) { $('family').classList.add('hidden'); fitWindow(); return; }
   renderFamily(r.entry, lemma);
-  fitWindow(560);
+  fitWindow(640);
 }
 
 function renderFamily(fam, lemma) {
