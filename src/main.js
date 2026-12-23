@@ -1,4 +1,4 @@
-const { app, BrowserWindow, Tray, Menu, globalShortcut, ipcMain, screen, nativeImage, shell, dialog } = require('electron');
+const { app, BrowserWindow, Tray, Menu, globalShortcut, ipcMain, screen, nativeImage, nativeTheme, shell, dialog } = require('electron');
 const path = require('path');
 const store = require('./store');
 const gemini = require('./gemini');
@@ -37,7 +37,7 @@ function createPopup() {
     alwaysOnTop: true,
     skipTaskbar: true,
     transparent: false,
-    backgroundColor: '#fbf8f2',
+    backgroundColor: nativeTheme.shouldUseDarkColors ? '#1b1d22' : '#e9e1d1',
     icon: path.join(ASSETS, 'icon.png'),
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),

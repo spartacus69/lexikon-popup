@@ -1,16 +1,16 @@
 :root {
-  --paper: #fbf8f2;
-  --paper-2: #f3eee3;
+  --paper: #e9e1d1;
+  --paper-2: #ddd3bf;
   --ink: #1f2430;
-  --ink-2: #5b6170;
-  --ink-3: #8a8f9b;
-  --rule: #e2dccd;
+  --ink-2: #434855;
+  --ink-3: #5f6370;
+  --rule: #cbbfa8;
   --accent: #1e3a5f;
-  --gold: #b8862b;
-  --der: #2f6db5;
-  --die: #b8434f;
-  --das: #3c8a52;
-  --err: #a8323e;
+  --gold: #8f6414;
+  --der: #235a9c;
+  --die: #a5323f;
+  --das: #256b3a;
+  --err: #96242f;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   --sans: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
 }
@@ -210,7 +210,7 @@ legend { font-size: 12.5px; color: var(--ink-2); margin-bottom: 4px; }
 .short .speak.small svg { width: 14px; height: 14px; }
 
 /* German verb family */
-:root { --sep: #1f8f5a; --insep: #c7701a; }
+:root { --sep: #17683f; --insep: #944a06; }
 @media (prefers-color-scheme: dark) { :root { --sep: #3ddc97; --insep: #f5a33b; } }
 .family { border-top: 1px solid var(--rule); margin-top: 14px; padding-top: 10px; }
 .famhead { font: 600 11px var(--sans); text-transform: uppercase; letter-spacing: .07em; color: var(--ink-3); margin: 0 0 6px; }
