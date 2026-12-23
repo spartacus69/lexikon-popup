@@ -178,9 +178,11 @@ Return ONLY JSON:
              "verb": string (infinitive),
              "separable": boolean,
              "meaning": string (one short sentence in German),
+             "prepositions": [{"prep": string, "case": "Akk."|"Dat."|"Gen."}] (prepositions the verb governs, i.e. its fixed prepositional object, most common first, max 3; e.g. verklagen → auf + Akk., wegen + Gen.; anklagen → wegen + Gen.; [] if it has none),
              "present": string (natural Präsens example sentence),
              "perfect": string (natural Perfekt example sentence),
              "note": string|null (only if useful: stress, no ge- in Perfekt, reflexive, case, two-way prefix)}]}
+Prepositions in the examples: if the verb governs a preposition, use it in at least one of the two examples (if it governs two, use a different one in each). Wrap exactly that preposition in double asterisks, including contracted forms: "Sie hat die Firma **auf** Schadenersatz verklagt.", "Er sucht **nach** dem Schlüssel." Never mark a separated verb prefix ("Er hört damit auf") or a preposition that only gives place, time or manner and is not governed by the verb. Use asterisks nowhere else.
 If "${lemma}" is not a German verb or has no prefix family, return {"base": null, "family": []}.`;
 }
 

@@ -1,7 +1,7 @@
 {
   "name": "lexikon-popup",
   "productName": "Lexikon Popup",
-  "version": "0.9.1",
+  "version": "0.10.0",
   "description": "Select a word anywhere, Ctrl+double-click it, get a Lexikon entry in a popup.",
   "main": "src/main.js",
   "author": "Alejandro",

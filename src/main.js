@@ -321,15 +321,15 @@ ipcMain.handle('lookup:translate', async (_e, { text }) => {
 
 ipcMain.handle('lookup:family', async (_e, { lemma }) => {
   const cfg = store.getConfig();
-  const hit = store.getCached(lemma, 'de', 'family');
+  const hit = store.getCached(lemma, 'de', 'family2');
   if (hit) return { ok: true, entry: hit, cached: true };
   try {
     const { json, model } = await gemini.verbFamily(lemma, cfg);
     json.model = model;
-    store.putCached(lemma, 'de', 'family', json);
+    store.putCached(lemma, 'de', 'family2', json);
     // the same family serves every verb of it: cache under the base verb too
-    if (json.base) store.putCached(json.base, 'de', 'family', json);
-    for (const v of json.family || []) if (v.verb) store.putCached(v.verb, 'de', 'family', json);
+    if (json.base) store.putCached(json.base, 'de', 'family2', json);
+    for (const v of json.family || []) if (v.verb) store.putCached(v.verb, 'de', 'family2', json);
     return { ok: true, entry: json };
   } catch (e) {
     return { ok: false, error: e.message };

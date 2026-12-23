@@ -306,7 +306,16 @@ function renderFamily(fam, lemma) {
   $('famBase').textContent = fam.base ? `von „${fam.base}“` : '';
   const list = $('famList');
   list.replaceChildren();
-  const quote = (t) => { const q = document.createElement('q'); q.textContent = String(t).replace(/^[„“"]+|[“”"]+$/g, ''); return q; };
+  // **nach** in an example marks the preposition the verb governs
+  const quote = (t) => {
+    const q = document.createElement('q');
+    const clean = String(t).replace(/^[„“"]+|[“”"]+$/g, '');
+    clean.split(/\*\*(.+?)\*\*/).forEach((part, i) => {
+      if (i % 2) q.append(el('b', 'fam-prep', part));
+      else if (part) q.append(document.createTextNode(part.replace(/\*/g, '')));
+    });
+    return q;
+  };
   for (const v of fam.family) {
     const row = el('div', 'fam-row');
     if (v.verb && v.verb.toLowerCase() === String(lemma).toLowerCase()) row.classList.add('current');
@@ -317,6 +326,13 @@ function renderFamily(fam, lemma) {
     verb.title = `${v.verb} nachschlagen`;
     verb.onclick = () => { $('q').value = v.verb; lookup(v.verb); };
     title.append(verb, el('span', v.separable ? 'fam-sep' : 'fam-insep', v.separable ? ' · trennbar' : ' · untrennbar'));
+    for (const r of v.prepositions || []) {
+      if (!r?.prep) continue;
+      const chip = el('span', 'fam-rection');
+      chip.append(el('b', null, r.prep));
+      if (r.case) chip.append(document.createTextNode(` + ${r.case}`));
+      title.append(chip);
+    }
     body.append(title);
     const text = el('div', 'fam-text');
     if (v.meaning) text.append(document.createTextNode(v.meaning));

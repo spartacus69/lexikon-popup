@@ -4,7 +4,7 @@ Hold **Ctrl** and double-click a word anywhere on screen (browser, Word, PDF, em
 
 ## Install (Windows)
 
-1. Unzip `Lexikon-Popup-0.9.1-win.zip`, for example to `C:\Users\alex\Apps\Lexikon Popup`.
+1. Unzip `Lexikon-Popup-0.10.0-win.zip`, for example to `C:\Users\alex\Apps\Lexikon Popup`.
 2. Double-click **Lexikon Popup.exe**. Windows SmartScreen may warn because the app is not signed: choose *More info → Run anyway*.
 3. On first start the **Settings** tab opens. Paste your Gemini API key (the same one Lexikon uses: `VITE_GEMINI_API_KEY` in its `.env` file) and click *Speichern*.
 4. A gold **L** appears in the system tray (bottom right, maybe under the ^ arrow). Right-click it and tick **Start with Windows** to have it ready every day.
@@ -22,7 +22,7 @@ Hold **Ctrl** and double-click a word anywhere on screen (browser, Word, PDF, em
 | 📌 Pin | Keep the popup open when you click elsewhere |
 | 🔊 | Read the word (with article) or the original sentence aloud, or stop. Automatic by default |
 | 🔊 next to a definition | Read that definition aloud (in the word's language). Optional: read the short meaning (the line above the translations) automatically after the word |
-| German verb | Extra section *Verbfamilie*: the prefix verbs of the same base (ab-, durch-, aus- …), each marked trennbar / untrennbar, with meaning and Präsens/Perfekt examples. Click a verb to look it up |
+| German verb | Extra section *Verbfamilie*: the prefix verbs of the same base (ab-, durch-, aus- …), each marked trennbar / untrennbar, with meaning, governed prepositions (e.g. wegen + Gen., bold in the examples) and Präsens/Perfekt examples. Click a verb to look it up |
 | **Esc** | Close |
 | DWDS / Wiktionary / Duden / LEO | Open the word on that site |
 
